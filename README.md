@@ -4,6 +4,8 @@
 
 Adds a new column, "Homebrew", to the PS3's XMB. Apps and tools can register their own menu in it, and the menus look and behave like Sony's.
 
+![The Homebrew column on the XMB](assets/extensions.webp)
+
 **Beta** 
 
 It runs on one real console so far: 4.93 D-PEX (Evilnat). The other firmwares below were only tested in the RPCS3 emulator, or only built.
