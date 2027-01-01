@@ -81,6 +81,8 @@ When you report a problem, please add the version: **Homebrew > System Status > 
 - With the corner text switched on, it covers the "Options" hint on some pages.
 
 ## For developers
+Working with a coding agent? [AGENTS.md](AGENTS.md) has what it needs to register an app or to change this project.
+
 `install.py` and the scripts in `tools/` are the build. `src/` is the code that is added to Sony's modules; `blobs/` is the same code already compiled. After a change in `src/`, run `python3 tools/scancode.py` (needs the PS3 toolchain). `maps/` tells where things are in each firmware's modules.
 
 What is where in `tools/`:

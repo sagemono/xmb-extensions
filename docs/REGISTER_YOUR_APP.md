@@ -81,7 +81,7 @@ In the `info` text (second line) of a folder or action item, these names are rep
 | `{fan}` | fan speed, like `35%` |
 | `{hdd_free}` | free space on the hard disk, like `213 GB` |
 
-A value the console does not give is shown as `--`. Values are read when the XMB builds the line: for lines inside a folder, when the folder is opened. They do not tick while you look at them. Temperatures and fan come from the shared [sensor board](SENSOR_BOARD.md) when there is one from the last 70 seconds. Needs an `explore_plugin.sprx` built with `VALUES=1`.
+A value the console does not give is shown as `--`. Values are read when the XMB builds the line: for lines inside a folder, when the folder is opened. They do not tick while you look at them. Temperatures and fan come from the shared [sensor board](SENSOR_BOARD.md) when there is one from the last 70 seconds.
 
 ## Symbols
 
