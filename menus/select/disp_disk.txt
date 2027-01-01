@@ -1,0 +1,5 @@
+?show:HDD: %hdd
+msg_off
+Corner
+Clock Banner
+Both

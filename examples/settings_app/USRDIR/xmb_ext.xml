@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A complete app menu with settings that need no plugin. Replace MYAPP0001 with your title ID everywhere and put everything from USRDIR into your PKG. -->
+<XMBML version="1.0">
+	<!-- The one entry in the column -->
+	<View id="root">
+		<Attributes>
+			<Table key="main">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>My App</String></Pair>
+				<Pair key="info"><String>Start and settings</String></Pair>
+				<Pair key="child"><String>segment</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="main" attr="main" src="#menu" />
+		</Items>
+	</View>
+
+	<!-- Inside: first the app itself, then the settings -->
+	<View id="menu">
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="start" src="xcb://localhost/query?table=MMS_MEDIA_TYPE_HDD&cond=An+Game:Game.category GD+Ae+Game:Game.titleId MYAPP0001" />
+			<Query class="type:x-xmb/folder-pixmap" key="settings" src="#settings" />
+		</Items>
+	</View>
+
+	<View id="settings">
+		<Attributes>
+			<!-- a list of choices: the file holds the choice and the list -->
+			<Table key="difficulty">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>Difficulty</String></Pair>
+				<Pair key="info"><String>Used from the next start on</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/game/MYAPP0001/USRDIR/xmb_ext/select/difficulty.txt</String></Pair>
+			</Table>
+			<!-- On and Off are a list with two choices -->
+			<Table key="fps">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>Frame Counter</String></Pair>
+				<Pair key="info"><String>Shows frames per second in the game</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/game/MYAPP0001/USRDIR/xmb_ext/select/fps.txt</String></Pair>
+			</Table>
+			<!-- text from the on-screen keyboard: the file holds only the text -->
+			<Table key="name">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>Player Name</String></Pair>
+				<Pair key="info"><String>Not set</String></Pair>
+				<Pair key="module_name"><String>kensaku_plugin</String></Pair>
+				<Pair key="bar_action"><String>none</String></Pair>
+				<Pair key="ingame"><String>enable</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/game/MYAPP0001/USRDIR/xmb_ext/input/name.txt</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Item class="type:x-xmb/xmliboard" key="difficulty" attr="difficulty" />
+			<Item class="type:x-xmb/xmliboard" key="fps" attr="fps" />
+			<Item class="type:x-xmb/xmliboard" key="name" attr="name" />
+		</Items>
+	</View>
+</XMBML>

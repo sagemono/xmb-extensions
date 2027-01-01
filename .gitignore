@@ -1,0 +1,25 @@
+# Sony's and other people's files, and everything made from them: never in the repository
+/console/
+/out/
+/dpex/
+/xmb_docs/
+/docs/symbols/
+/emoji/
+/docs/*.png
+/testenv*/
+/.work/
+*.sprx
+*.prx
+*.self
+*.elf
+*.rco
+*.swf
+*.PUP
+*.pkg
+*.i64
+# local
+/run_xmb.sh
+/NOTES.md
+/docs/webman_issue.md
+__pycache__/
+*.pyc

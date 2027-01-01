@@ -1,0 +1,4 @@
+01
+Easy
+Normal
+Hard

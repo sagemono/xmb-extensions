@@ -1,0 +1,5 @@
+?show:Fan: %fan
+msg_off
+Corner
+Clock Banner
+Both

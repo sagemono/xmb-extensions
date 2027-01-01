@@ -1,0 +1,8 @@
+?key:corner_margin=edge,25,50,75,100,150,safe
+Screen Edge
+25 pixels
+50 pixels
+75 pixels
+100 pixels
+150 pixels
+Standard

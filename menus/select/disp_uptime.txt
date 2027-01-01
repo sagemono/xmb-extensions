@@ -1,0 +1,5 @@
+?show:Up: %up
+msg_off
+Corner
+Clock Banner
+Both

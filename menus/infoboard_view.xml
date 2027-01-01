@@ -1,0 +1,14 @@
+	<!-- Sony's Information Board as in firmware 2.80. Triangle: Use / Do Not Display. -->
+	<View id="seg_information_board">
+		<Attributes>
+			<Table key="information_board">
+				<Pair key="content_name"><String>msg_information_board</String></Pair>
+				<Pair key="prod_pict_path"><String>/dev_hdd0/vsh/xmb_ext/infoboard/icon.png</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/widget/npdrm/informationboard</String></Pair>
+				<Pair key="focus"><String>last</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Item class="type:x-xmb/xmliboard" key="information_board" attr="information_board" />
+		</Items>
+	</View>

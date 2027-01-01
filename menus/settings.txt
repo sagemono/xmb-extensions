@@ -1,0 +1,14 @@
+# XMB Extensions. One name=value a line; lines with # are comments.
+# banner, corner: your text with fields: %cpu %rsx %fan %hdd %up %ip %host %from
+#   \n = new line (corner only), \uF880 = a character by its number (F880 to F8BF: buttons and icons)
+# unit: C or F. rate: seconds between two readings, 1 to 60.
+# battery: on, icon or off. The charge of the controller next to the clock, with or without the percentage.
+# clock: distance of the clock from the right edge of the picture. corner_margin: distance of the corner text from the right and the bottom edge.
+#   A number of pixels (of a 1920 x 1080 picture, 0 to 400), edge = 13, or safe = where Sony puts it (for TVs that cut the edges off).
+banner=CPU: %cpu  RSX: %rsx  Fan: %fan
+corner=HostName: %host\nIP Address: %ip
+unit=C
+rate=4
+battery=on
+clock=safe
+corner_margin=safe

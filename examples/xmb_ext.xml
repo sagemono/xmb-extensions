@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Example menu for the extra XMB column. Ship it as USRDIR/xmb_ext.xml in your PKG, or copy it to /dev_hdd0/vsh/xmb_ext/apps/myapp.xml -->
+<XMBML version="1.0">
+	<!-- What appears in the column. Only the first item is shown: one entry per app. -->
+	<View id="root">
+		<Attributes>
+			<Table key="main">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>My App</String></Pair>
+				<Pair key="info"><String>What it does, in one line</String></Pair>
+				<Pair key="child"><String>segment</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="main" attr="main" src="#menu" />
+		</Items>
+	</View>
+
+	<!-- What is inside the folder. With child = segment this view holds only Query lines, and each one is replaced by what it finds. -->
+	<View id="menu">
+		<Items>
+			<!-- Start the app: replace MYAPP0001 with its title ID. Shows nothing if it is not installed. -->
+			<Query class="type:x-xmb/folder-pixmap" key="start" src="xcb://localhost/query?table=MMS_MEDIA_TYPE_HDD&cond=An+Game:Game.category GD+Ae+Game:Game.titleId MYAPP0001" />
+			<Query class="type:x-xmb/folder-pixmap" key="links" src="#links" />
+		</Items>
+	</View>
+
+	<View id="links">
+		<Attributes>
+			<Table key="site">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/package_download.png</String></Pair>
+				<Pair key="title"><String>Website</String></Pair>
+				<Pair key="module_name"><String>webbrowser_plugin</String></Pair>
+				<Pair key="module_action"><String>http://example.com/</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Item class="type:x-xmb/module-action" key="site" attr="site" />
+		</Items>
+	</View>
+</XMBML>

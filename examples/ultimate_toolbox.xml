@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shows Ultimate Toolbox (DeViL303) in the extra XMB column, using its own menu files. -->
+<XMBML version="1.0">
+	<View id="root">
+		<Attributes>
+			<Table key="main">
+				<Pair key="icon"><String>/dev_hdd0/game/ULTOOLBOX/USRDIR/icon/Toolbox.png</String></Pair>
+				<Pair key="title"><String>Ultimate Toolbox</String></Pair>
+				<Pair key="info"><String>It only does everything!</String></Pair>
+				<Pair key="child"><String>segment</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="main" attr="main" src="xmb://localhost/dev_hdd0/game/ULTOOLBOX/USRDIR/Ultimate_Toolbox.xml#i" />
+		</Items>
+	</View>
+</XMBML>

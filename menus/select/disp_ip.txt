@@ -1,0 +1,5 @@
+?show:IP Address: %ip
+msg_off
+Corner
+Clock Banner
+Both

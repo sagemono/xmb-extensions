@@ -1,0 +1,5 @@
+?show:RSX: %rsx
+msg_off
+Corner
+Clock Banner
+Both

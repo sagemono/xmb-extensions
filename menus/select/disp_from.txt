@@ -1,0 +1,5 @@
+?show:Connected From: %from
+msg_off
+Corner
+Clock Banner
+Both

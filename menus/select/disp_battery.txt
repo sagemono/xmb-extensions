@@ -1,0 +1,4 @@
+?key:battery=on,icon,off
+Icon and Percentage
+Icon
+Off

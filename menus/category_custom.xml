@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contents of the extra XMB column. Lives at /dev_hdd0/vsh/xmb_ext/category_custom.xml; reload the XMB after editing.
+     Write a plain "and" sign in addresses: the PS3 parser does not decode the XML escape for it.
+     Every line needs its own key. Lines whose target does not exist are skipped. -->
+<XMBML version="1.0">
+	<View id="root">
+		<Items>
+			<!-- Live values. In any "info" text: {cpu_temp} {rsx_temp} {fan} {hdd_free}. Read when the XMB builds the line. -->
+			<Query class="type:x-xmb/folder-pixmap" key="status" src="#seg_status" />
+			<Query class="type:x-xmb/folder-pixmap" key="display" src="#seg_display" />
+<!--[CFW]-->
+			<!-- Evilnat's Custom Firmware Tools in one folder. To list its 16 folders here instead: src="xmb://localhost/dev_hdd0/vsh/xmb_ext/cfw_tools.xml#seg_settings_menu".
+			     Any menu of another column works like this: xmb://localhost/FILE#SEGMENT, %flash = /dev_flash/vsh/resource/explore
+			     Package Manager: xmb://localhost/%flash/xmb/category_game.xml#seg_package_files
+			     webMAN MOD:      xmb://localhost/dev_hdd0/xmlhost/game_plugin/fb.xml#seg_fb -->
+			<Query class="type:x-xmb/folder-pixmap" key="cfw_tools" src="#seg_cfw" />
+<!--[/CFW]-->
+			<Query class="type:x-xmb/folder-pixmap" key="seg_folders" src="#seg_folders" />
+			<!-- Menus registered by apps go on the next line, one entry for each app; the list is rebuilt whenever the XMB loads. Keep the marker. -->
+			<!--APPS-->
+			<!-- One installed app, by title ID (shows its own icon and name, X starts it):
+			     <Query class="type:x-xmb/folder-pixmap" key="app1" src="xcb://localhost/query?table=MMS_MEDIA_TYPE_HDD&cond=An+Game:Game.category GD+Ae+Game:Game.titleId ABCD12345" /> -->
+		</Items>
+	</View>
+
+	<!-- Folders. str_noitem is the message for an empty folder; without it the XMB shows a loading ring forever. -->
+	<View id="seg_folders">
+		<Attributes>
+			<Table key="all_apps">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>Installed apps</String></Pair>
+				<Pair key="info"><String>Everything on the hard drive except game data</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="all_apps" attr="all_apps" src="xcb://localhost/query?limit=2048&table=MMS_MEDIA_TYPE_HDD&sort=+Game:Common.titleForSort&cond=An+Game:Game.category GD+An+Game:Game.category 2D" />
+		</Items>
+	</View>
+
+<!--[CFW]-->
+	<View id="seg_cfw">
+		<Attributes>
+			<Table key="cfw_tools">
+				<Pair key="icon_rsc"><String>tex_album_icon</String></Pair>
+				<Pair key="title_rsc"><String>msg_cfw_settings_title</String></Pair>
+				<Pair key="info"><String>Power, files, overclocking, fan, Cobra, PSN and more</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="cfw_tools" attr="cfw_tools" src="xmb://localhost/dev_hdd0/vsh/xmb_ext/cfw_tools.xml#seg_settings_menu" />
+		</Items>
+	</View>
+<!--[/CFW]-->
+
+	<!-- System status: the folder shows a summary, inside is one line per value -->
+	<View id="seg_status">
+		<Attributes>
+			<Table key="status">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>System Status</String></Pair>
+				<Pair key="info"><String>CELL {cpu_temp}   RSX {rsx_temp}   Fan {fan}   Free Space {hdd_free}</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="status" attr="status" src="#seg_status_values" />
+		</Items>
+	</View>
+	<View id="seg_status_values">
+		<Attributes>
+			<Table key="st_cell">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>CELL</String></Pair>
+				<Pair key="info"><String>{cpu_temp}</String></Pair>
+			</Table>
+			<Table key="st_rsx">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>RSX</String></Pair>
+				<Pair key="info"><String>{rsx_temp}</String></Pair>
+			</Table>
+			<Table key="st_fan">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>Fan</String></Pair>
+				<Pair key="info"><String>{fan}</String></Pair>
+			</Table>
+			<Table key="st_hdd">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>Hard Disk</String></Pair>
+				<Pair key="info"><String>Free Space {hdd_free}</String></Pair>
+			</Table>
+			<Table key="st_version">
+				<Pair key="icon"><String>/dev_flash/vsh/resource/explore/icon/widget.png</String></Pair>
+				<Pair key="title"><String>XMB Extensions</String></Pair>
+				<Pair key="info"><String>Version @VERSION@, made for @FIRMWARE@</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Item class="type:x-xmb/module-action" key="st_cell" attr="st_cell" />
+			<Item class="type:x-xmb/module-action" key="st_rsx" attr="st_rsx" />
+			<Item class="type:x-xmb/module-action" key="st_fan" attr="st_fan" />
+			<Item class="type:x-xmb/module-action" key="st_hdd" attr="st_hdd" />
+			<Item class="type:x-xmb/module-action" key="st_version" attr="st_version" />
+		</Items>
+	</View>
+	<!-- Status display: what stands in the lower right corner and in the banner under the clock. Read by our xmb_plugin (src/corner.c); it knows the choices by their number -->
+	<View id="seg_display">
+		<Attributes>
+			<Table key="display">
+				<Pair key="icon_rsc"><String>tex_adv_settings</String></Pair>
+				<Pair key="title"><String>Status Display</String></Pair>
+				<Pair key="info"><String>What the corner and the clock banner show</String></Pair>
+				<Pair key="str_noitem"><String>msg_error_no_content</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+			<Query class="type:x-xmb/folder-pixmap" key="display" attr="display" src="#seg_display_items" />
+		</Items>
+	</View>
+	<View id="seg_display_items">
+		<Attributes>
+<!--[DEX]-->
+			<Table key="dp_from">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Connected From</String></Pair>
+				<Pair key="info"><String>Address of the PC connected to this console</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_from.txt</String></Pair>
+			</Table>
+<!--[/DEX]-->
+			<Table key="dp_host">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Host Name</String></Pair>
+				<Pair key="info"><String>Name of this console</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_host.txt</String></Pair>
+			</Table>
+			<Table key="dp_ip">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>IP Address</String></Pair>
+				<Pair key="info"><String>Address of this console</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_ip.txt</String></Pair>
+			</Table>
+			<Table key="dp_cell">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>CELL Temperature</String></Pair>
+				<Pair key="info"><String>Temperature of the main processor</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_cell.txt</String></Pair>
+			</Table>
+			<Table key="dp_rsx">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>RSX Temperature</String></Pair>
+				<Pair key="info"><String>Temperature of the graphics processor</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_rsx.txt</String></Pair>
+			</Table>
+			<Table key="dp_fan">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Fan Speed</String></Pair>
+				<Pair key="info"><String>Speed of the fan in percent</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_fan.txt</String></Pair>
+			</Table>
+			<Table key="dp_disk">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Free Space</String></Pair>
+				<Pair key="info"><String>Free space on the hard disk</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_disk.txt</String></Pair>
+			</Table>
+			<Table key="dp_uptime">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Uptime</String></Pair>
+				<Pair key="info"><String>Time since the console was switched on</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_uptime.txt</String></Pair>
+			</Table>
+			<Table key="dp_text">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Banner Text</String></Pair>
+				<Pair key="info"><String>Fields: %cpu %rsx %fan %hdd %up %ip %host %from</String></Pair>
+				<Pair key="module_name"><String>kensaku_plugin</String></Pair>
+				<Pair key="bar_action"><String>none</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/input/=banner</String></Pair>
+				<Pair key="ingame"><String>enable</String></Pair>
+			</Table>
+			<Table key="dp_ctext">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Corner Text</String></Pair>
+				<Pair key="info"><String>Fields: %cpu %rsx %fan %hdd %up %ip %host %from, \n: new line</String></Pair>
+				<Pair key="module_name"><String>kensaku_plugin</String></Pair>
+				<Pair key="bar_action"><String>none</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/input/=corner</String></Pair>
+				<Pair key="ingame"><String>enable</String></Pair>
+			</Table>
+			<Table key="dp_battery">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Controller Charge</String></Pair>
+				<Pair key="info"><String>Shown next to the clock</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_battery.txt</String></Pair>
+			</Table>
+			<Table key="dp_clock">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Clock Margin</String></Pair>
+				<Pair key="info"><String>Distance from the right edge of the picture</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_clock.txt</String></Pair>
+			</Table>
+			<Table key="dp_margin">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Corner Text Margin</String></Pair>
+				<Pair key="info"><String>Distance from the right and bottom edge</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_margin.txt</String></Pair>
+			</Table>
+			<Table key="dp_unit">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Temperature Unit</String></Pair>
+				<Pair key="info"><String>Also used by System Status</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_unit.txt</String></Pair>
+			</Table>
+			<Table key="dp_rate">
+				<Pair key="icon_rsc"><String>tex_sett</String></Pair>
+				<Pair key="icon_notation"><String>WNT_XmbItemSetting</String></Pair>
+				<Pair key="title"><String>Update Interval</String></Pair>
+				<Pair key="info"><String>How often the sensors are read</String></Pair>
+				<Pair key="fs_path"><String>/dev_hdd0/vsh/xmb_ext/select/disp_rate.txt</String></Pair>
+			</Table>
+		</Attributes>
+		<Items>
+<!--[DEX]-->
+			<Item class="type:x-xmb/xmliboard" key="dp_from" attr="dp_from" />
+<!--[/DEX]-->
+			<Item class="type:x-xmb/xmliboard" key="dp_host" attr="dp_host" />
+			<Item class="type:x-xmb/xmliboard" key="dp_ip" attr="dp_ip" />
+			<Item class="type:x-xmb/xmliboard" key="dp_cell" attr="dp_cell" />
+			<Item class="type:x-xmb/xmliboard" key="dp_rsx" attr="dp_rsx" />
+			<Item class="type:x-xmb/xmliboard" key="dp_fan" attr="dp_fan" />
+			<Item class="type:x-xmb/xmliboard" key="dp_disk" attr="dp_disk" />
+			<Item class="type:x-xmb/xmliboard" key="dp_uptime" attr="dp_uptime" />
+			<Item class="type:x-xmb/xmliboard" key="dp_text" attr="dp_text" />
+			<Item class="type:x-xmb/xmliboard" key="dp_ctext" attr="dp_ctext" />
+			<Item class="type:x-xmb/xmliboard" key="dp_battery" attr="dp_battery" />
+			<Item class="type:x-xmb/xmliboard" key="dp_clock" attr="dp_clock" />
+			<Item class="type:x-xmb/xmliboard" key="dp_margin" attr="dp_margin" />
+			<Item class="type:x-xmb/xmliboard" key="dp_unit" attr="dp_unit" />
+			<Item class="type:x-xmb/xmliboard" key="dp_rate" attr="dp_rate" />
+		</Items>
+	</View>
+</XMBML>

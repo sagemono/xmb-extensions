@@ -1,0 +1,5 @@
+?show:HostName: %host
+msg_off
+Corner
+Clock Banner
+Both

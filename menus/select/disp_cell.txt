@@ -1,0 +1,5 @@
+?show:CPU: %cpu
+msg_off
+Corner
+Clock Banner
+Both
