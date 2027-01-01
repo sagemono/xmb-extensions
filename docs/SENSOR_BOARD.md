@@ -24,21 +24,19 @@ XMB Extensions publishes every 4 seconds while the corner text is on screen, fro
 ```c
 static u32 sensor_board = 0;
 
-static u32 sensor_stamp(void)
-{
+static u32 sensor_stamp(void) {
 	u64 tb; do { __asm__ volatile("mftb %0" : "=r"(tb)); } while(!(u32)tb);
 	return (tb >> 28) & 0xFF;
 }
 
-static void publish_sensors(u8 cpu, u8 rsx, u8 fan)
-{
-	if(!sensor_board)
-	{
+static void publish_sensors(u8 cpu, u8 rsx, u8 fan) {
+	if(!sensor_board) {
 		struct { u32 protocol, pshared; u64 key; s32 flags, type; char name[8]; } attr =
 			{ 2, 0x100, 0x584D424558540001ULL, 3, 0x20000, "sensors" };
 		system_call_3(82, (u64)(u32)&sensor_board, (u64)(u32)&attr, 0); // sys_event_flag_create
 		if(!sensor_board) return;
 	}
+	
 	u32 v = ((u32)cpu << 24) | ((u32)rsx << 16) | ((u32)fan << 8) | sensor_stamp();
 	{ system_call_2(118, sensor_board, 0); }                         // sys_event_flag_clear
 	{ system_call_2(87, sensor_board, ((u64)(u32)~v << 32) | v); }   // sys_event_flag_set

@@ -1,6 +1,6 @@
-# For makers of firmwares and plugins
+# For devs
 
-How to build XMB Extensions, or only a part of it, into a custom firmware. Apps then register themselves the same way on every firmware, and users need no installer.
+How to build XMB Extensions, or only a part of it, into a cfw. Apps then register themselves the same way on every firmware, and users need no installer.
 
 There are two sizes:
 
@@ -16,7 +16,7 @@ All of this is for 4.93.
 ## App search only
 For a firmware that already has an extra column of its own.
 
-**What it does.** Right before your column loads, it looks for `/dev_hdd0/game/*/USRDIR/xmb_ext.xml` and `/dev_hdd0/vsh/xmb_ext/apps/*.xml`. It then writes `/dev_hdd0/vsh/xmb_ext/column.xml`: your own menu, plus one entry for each app. Folders that are missing are created. App files are never copied as XML, so a broken one cannot damage your column.
+**What it does** Right before your column loads, it looks for `/dev_hdd0/game/*/USRDIR/xmb_ext.xml` and `/dev_hdd0/vsh/xmb_ext/apps/*.xml`. It then writes `/dev_hdd0/vsh/xmb_ext/column.xml`: your own menu, plus one entry for each app. Folders that are missing are created. App files are never copied as XML, so a broken one cannot damage your column.
 
 **1. Point your column at the combined file.** In `explore_plugin.sprx`, the address of your column has to be:
 
@@ -83,11 +83,14 @@ The two new files, `explore_category_custom.sprx` and `.rco`, are the column ove
 `python3 install.py PS3UPDAT.PUP` builds them from your update file and puts them into `out/xmb_ext`. It knows the 4.93 firmwares in the [README](../README.md#firmware) and refuses any other.
 
 Not ready for flash yet:
+
 - The two new files are loaded from `/dev_hdd0/vsh/xmb_ext`.
+
 - The top level of the Network column is read from `/dev_hdd0/vsh/xmb_ext/network.xml`, and the lists of choices and settings are in that folder too. On a fresh hard disk they are missing.
+
 - There is no switch to turn it off. These modules are the XMB. A firmware should offer a way back that works without the XMB, for example in its recovery menu.
 
-If you want to ship the full set, please open an issue. Fixed files can then move to `/dev_flash`, so that only settings, typed texts and app files stay on the hard disk.
+If you want to ship the full set, please make an issue. Fixed files can then move to `/dev_flash`, so that only settings, typed texts and app files stay on the hard disk.
 
 ## Please keep the same for everyone
 An app should work on every firmware without changes. These names are fixed, see [REGISTER_YOUR_APP.md](REGISTER_YOUR_APP.md#what-stays-the-same):
