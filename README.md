@@ -1,5 +1,7 @@
 # XMB Extensions
 
+> QoL features and extensions for the XrossMediaBar, aimed at emulating Sony's design language for homebrew developers
+
 Adds a new column, "Homebrew", to the PS3's XMB. Apps and tools can register their own menu in it, and the menus look and behave like Sony's.
 
 **Beta** 
