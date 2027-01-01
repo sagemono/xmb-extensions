@@ -120,5 +120,9 @@ Each `NAME_stub.S` holds the places where Sony's code jumps to ours. Three of th
 
 This repository contains no files from Sony or from any custom firmware.
 
+## AI
+
+Crunched through with Opus 5.6
+
 ## License
 GNU General Public License, version 3: see [LICENSE](LICENSE).
